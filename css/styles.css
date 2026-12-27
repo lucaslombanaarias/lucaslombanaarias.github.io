@@ -11093,3 +11093,12 @@ section#about { padding-top: 3.25rem; padding-bottom: 2.5rem; }
 .btn-primary:hover, .btn-primary:active { color: #13294b !important; }
 a:hover { text-decoration-color: #ff5f05; text-decoration-thickness: 3px; }
 .project-menu a:hover, .home-projects a:hover { text-decoration: underline #ff5f05 3px; text-underline-offset: 3px; }
+
+/* a shade behind every other project, so it's easy to see where one ends */
+.project { padding-top: 3rem; padding-bottom: 3rem; scroll-margin-top: 0; }
+.project, .project:last-child { margin-bottom: 0; }
+.project-menu { margin-bottom: 3rem; }
+section#projects { padding-bottom: 1rem; }
+@media (max-width: 991.98px) { .project { scroll-margin-top: 3.4rem; padding-top: 2.25rem; padding-bottom: 2.25rem; } }
+.project:nth-of-type(even) { background: #ebf0f6; box-shadow: 0 0 0 100vmax #ebf0f6; clip-path: inset(0 -100vmax); }
+.project:nth-of-type(even) .slide-frame { background: #fff; }

@@ -11107,3 +11107,15 @@ section#projects { padding-bottom: 1rem; }
   #sideNav .navbar-brand .img-profile { max-width: 14rem; max-height: 14rem; }
   #sideNav .navbar-collapse .navbar-nav .nav-item .nav-link { font-size: 1.35rem; padding-left: 2.89rem; }
 }
+/* all the text 2 points bigger, so it's easier to read */
+body { font-size: calc(1rem + 0.1667rem); }
+p.lead { font-size: calc(1.15rem + 0.1667rem); }
+.btn { --bs-btn-font-size: calc(1rem + 0.1667rem); }
+.project .caption { font-size: calc(0.85rem + 0.1667rem); }
+.subheading { font-size: calc(1.5rem + 0.1667rem); }
+.project-menu .subheading { font-size: calc(1.25rem + 0.1667rem); }
+.project h2.h3, .entries h3 { font-size: calc(1.325rem + 0.9vw + 0.1667rem); }
+section#about { padding-top: 2.75rem; padding-bottom: 1.75rem; }
+@media (max-width: 991.98px) { section#about { padding-top: 1.5rem; } }
+#experience .entries, #education .entries, #about .lead { max-width: 53.7rem; }
+@media (min-width: 1200px) { .project h2.h3, .entries h3 { font-size: calc(2rem + 0.1667rem); } }

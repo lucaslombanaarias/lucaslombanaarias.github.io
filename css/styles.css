@@ -11142,7 +11142,7 @@ section#about { padding-top: 2.75rem; padding-bottom: 1.75rem; }
 .fun { grid-column: 1 / -1; }
 .fun > p { max-width: 53.7rem; }
 .fun-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-@media (min-width: 768px) { .fun-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .fun-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fun-row img, .fun-row video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 /* history papers */
 .papers { display: grid; gap: 2.25rem 1.5rem; }

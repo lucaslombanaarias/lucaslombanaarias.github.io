@@ -11137,6 +11137,10 @@ section#about { padding-top: 2.75rem; padding-bottom: 1.75rem; }
 .club-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
 .entries .caption, .fun .caption { font-size: calc(0.85rem + 0.1667rem); margin: 0.5rem 0 0; }
 .entries .club-photo .caption { margin-bottom: 1.25rem; }
+/* links under a club, all on one line when there's room, and never split in the middle */
+.entry-links { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+.entry-links a { white-space: nowrap; }
+@media (min-width: 992px) { .entry-links { margin-right: -2rem; } }
 .club-photo { margin-top: 1rem; }
 @media (min-width: 768px) { .entries > div { display: flex; flex-direction: column; } .entries .club-photo { order: -1; margin-top: 0; } }
 .fun > p { max-width: 53.7rem; }

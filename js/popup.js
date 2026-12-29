@@ -51,20 +51,21 @@ window.addEventListener('DOMContentLoaded', () => {
     };
     const showPdf = async (url, id) => {
         body.replaceChildren(wait('Loading'));
-        const lib = await reader(), file = await lib.getDocument({ url, disableStream: true, disableAutoFetch: true }).promise;
+        const lib = await reader(), file = await lib.getDocument({ url, disableStream: true, disableAutoFetch: true, rangeChunkSize: 131072 }).promise;
         if (id !== current) { file.loadingTask.destroy(); return; }
         doc = file;
         const first = await file.getPage(1), size = first.getViewport({ scale: 1 });
         if (id !== current) return;
         body.replaceChildren();
-        // Draw the pages close to the screen, one at a time from the top, so long reports open as fast as short ones.
+        // Draw the pages close to the screen, one at a time starting with the one people are looking at, so long reports open as fast as short ones.
         // Clear the ones far away, so a long one doesn't use up a phone's memory
         const wanted = new Set(), short = file.numPages < 4;
+        const distance = sheet => { const b = body.getBoundingClientRect(), r = sheet.getBoundingClientRect(); return r.bottom < b.top ? b.top - r.bottom + 1 : r.top > b.bottom ? r.top - b.bottom + 1 : (r.top - b.top) / 1e6; };
         let drawing = false;
         const drawNext = async () => {
             if (drawing) return;
             drawing = true;
-            for (let sheet; id === current && (sheet = [...wanted].filter(s => !s.firstChild).sort((x, y) => x.dataset.page - y.dataset.page)[0]);) {
+            for (let sheet; id === current && (sheet = [...wanted].filter(s => !s.firstChild).sort((x, y) => distance(x) - distance(y))[0]);) {
                 try {
                     const page = await file.getPage(+sheet.dataset.page), v = page.getViewport({ scale: 1 });
                     sheet.style.aspectRatio = v.width + ' / ' + v.height;

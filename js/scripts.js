@@ -56,6 +56,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const clips = [...document.querySelectorAll('video[data-autoplay]')], near = new Set(), onScreen = new Set(), begun = new Map(), ready = new Set();
     const loaded = clip => clip.buffered.length > 0 && clip.buffered.end(clip.buffered.length - 1) > clip.duration - 0.5;
     const startClips = () => {
+        if (document.querySelector('.popup[open]')) return;
         const next = clips.filter(clip => near.has(clip));
         for (const clip of [...next.filter(clip => onScreen.has(clip)), ...next.filter(clip => !onScreen.has(clip))]) {
             if (clip.paused && !clip.dataset.wait) clip.play().catch(e => { if (e.name === 'NotAllowedError' && !clip.closest('a')) clip.controls = true; });
@@ -66,6 +67,12 @@ window.addEventListener('DOMContentLoaded', () => {
             if (!ready.has(clip)) return;
         }
     };
+    const unload = clip => { begun.delete(clip); ready.delete(clip); delete clip.dataset.wait; clip.load(); };
+    // While a popup is open, the clips behind it wait, so the file gets all of the internet
+    if (!still) document.addEventListener('popup', () => {
+        if (!document.querySelector('.popup[open]')) return startClips();
+        clips.forEach(clip => { clip.pause(); if (begun.has(clip) && !loaded(clip)) unload(clip); });
+    });
     clips.forEach(clip => {
         if (still) { clip.controls = !clip.closest('a'); return; }
         new IntersectionObserver(entries => {
@@ -77,10 +84,7 @@ window.addEventListener('DOMContentLoaded', () => {
         new IntersectionObserver(entries => {
             const e = entries[entries.length - 1];
             if (e.intersectionRatio >= 0.5) onScreen.add(clip); else onScreen.delete(clip);
-            if (!e.isIntersecting && begun.has(clip) && !loaded(clip)) {
-                begun.delete(clip); ready.delete(clip); delete clip.dataset.wait;
-                clip.load();
-            }
+            if (!e.isIntersecting && begun.has(clip) && !loaded(clip)) unload(clip);
             startClips();
         }, { threshold: [0, 0.5] }).observe(clip);
         ['progress', 'suspend', 'error'].forEach(name => clip.addEventListener(name, startClips));
